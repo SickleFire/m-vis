@@ -249,16 +249,12 @@ runs:
           $mvisArgs += "${{ inputs.process-name }}"
           & $mvisExecutable ci @mvisArgs
         } elseif ("${{ inputs.spawn }}") {
-          # Use Invoke-Expression for spawn so PowerShell splits the command correctly
-          $escapedExecutable = $mvisExecutable -replace "'", "''"
-          $cmd = "'$escapedExecutable' ci"
-          foreach ($arg in $mvisArgs) {
-            $escaped = $arg -replace "'", "''"
-            $cmd += " '$escaped'"
+          $spawnTarget = "${{ inputs.spawn }}"
+          Write-Host "Running: $mvisExecutable ci $($mvisArgs -join ' ') --spawn $spawnTarget"
+          & $mvisExecutable ci @mvisArgs --spawn $spawnTarget
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
           }
-          $cmd += " --spawn ${{ inputs.spawn }}"
-          Write-Host "Running: $cmd"
-          Invoke-Expression $cmd
         } else {
           Write-Error "error: one of 'pid', 'process-name', or 'spawn' must be set"
           exit 1
