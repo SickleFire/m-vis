@@ -101,6 +101,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build mvis smoke executable
+        run: cargo build
+
+      - name: Sign mvis smoke executable (macOS)
+        if: matrix.os == 'macos-latest'
+        run: codesign --force --sign - --entitlements mvis.entitlements --timestamp=none target/debug/mvis
+
       - name: Install gcc (Windows)
         if: matrix.os == 'windows-latest'
         run: choco install mingw -y
