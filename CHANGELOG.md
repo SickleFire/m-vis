@@ -1,4 +1,13 @@
 # Changelog
+## [0.6.1] - 2026-12-16
+### Added
+- **Custom Action Executable Support**: Added an optional `executable` input to the GitHub Action for running an existing mvis binary instead of downloading a release.
+
+### Fixed
+- Improved GitHub Action executable handling across Linux, Windows, and macOS.
+- Fixed Linux CI process scanning and CI integration test coverage.
+- Improved macOS heap walking and CI workflow reliability.
+
 ## [0.7.0-rc1] - 2026-11-18
 ### Added
 - **Dangling Pointer Edge Stack Attribution**: Added stack trace attribution for dangling pointer edges, allowing deep inspection of where unreferenced or dangling allocations originated.
